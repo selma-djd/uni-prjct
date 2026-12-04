@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}University of Boumerdes{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
@@ -15,7 +14,6 @@
       <img src="{{ url_for('static', filename='images/logo1.png') }}" alt="University of Boumerdes logo">
     </a>
     <a class="brand" href="{{ url_for('index') }}">University of Boumerdes</a>
-    <button id="menu-toggle" class="menu-toggle" type="button">Menu</button>
     <ul id="nav-links" class="nav-links">
       <li><a href="{{ url_for('index') }}#home" data-section="home">Home</a></li>
       <li><a href="{{ url_for('index') }}#about" data-section="about">About</a></li>

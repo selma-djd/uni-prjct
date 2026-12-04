@@ -9,18 +9,13 @@ import secrets
 import time
 from datetime import datetime, timedelta, timezone
 from functools import wraps
-
 import click
-from flask import (Flask, abort, flash, redirect, render_template, request,
-                   session, url_for)
+from flask import (Flask, abort, flash, redirect, render_template, request, session, url_for)
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy.exc import OperationalError
 from werkzeug.security import check_password_hash, generate_password_hash
 
-
-# --------------------------------------------------------------------------
 # Configuration
-# --------------------------------------------------------------------------
 def get_database_url():
     url = os.environ.get("DATABASE_URL")
     if not url:
@@ -33,31 +28,25 @@ def get_database_url():
             break
     return url
 
-
 def get_secret_key():
     key = os.environ.get("SECRET_KEY")
     if not key:
         raise RuntimeError("SECRET_KEY is not set. See .env.example.")
     return key
 
-
 app = Flask(__name__)
 app.config["SQLALCHEMY_DATABASE_URI"] = get_database_url()
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 app.config["SECRET_KEY"] = get_secret_key()
-app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {"pool_pre_ping": True}
 
 db = SQLAlchemy(app)
 
 
-# --------------------------------------------------------------------------
 # Models (database tables)
-# --------------------------------------------------------------------------
 def now_utc():
     return datetime.now(timezone.utc)
-
 
 class Admin(db.Model):
     __tablename__ = "admins"
@@ -230,9 +219,7 @@ def login_required(view):
         return view(*args, **kwargs)
     return wrapped
 
-# --------------------------------------------------------------------------
 # Public pages
-# --------------------------------------------------------------------------
 @app.route("/")
 def index():
     # The home page only shows 3 departments and the 3 latest announcements.
@@ -242,11 +229,9 @@ def index():
     return render_template("index.html", departments=departments,
                            announcements=announcements)
 
-
 @app.route("/about")
 def about():
     return render_template("about.html")
-
 
 @app.route("/contact")
 def contact():
@@ -364,7 +349,7 @@ def department_edit(dept_id):
             db.session.commit()
             flash("Department updated.", "success")
             return redirect(url_for("department_detail", dept_id=dept.id))
-    return render_template("department_form.html", form=form, mode="edit", department=dept)
+    return render_template("department_form.html", form=form, mode="edit")
 
 
 @app.route("/departments/<int:dept_id>/delete", methods=["POST"])
@@ -424,7 +409,7 @@ def announcement_edit(ann_id):
             db.session.commit()
             flash("Announcement updated.", "success")
             return redirect(url_for("announcement_detail", ann_id=ann.id))
-    return render_template("announcement_form.html", form=form, mode="edit", announcement=ann)
+    return render_template("announcement_form.html", form=form, mode="edit")
 
 
 @app.route("/announcements/<int:ann_id>/delete", methods=["POST"])

@@ -1,15 +1,5 @@
 // Small JavaScript helpers (no libraries)
-
-// 1. Mobile menu: show / hide the navigation links
-var toggle = document.getElementById("menu-toggle");
-var links = document.getElementById("nav-links");
-if (toggle && links) {
-  toggle.addEventListener("click", function () {
-    links.classList.toggle("open");
-  });
-}
-
-// 2. Ask for confirmation before deleting
+// 1. Ask for confirmation before deleting
 var forms = document.querySelectorAll("form.js-confirm");
 forms.forEach(function (form) {
   form.addEventListener("submit", function (event) {
@@ -19,8 +9,7 @@ forms.forEach(function (form) {
     }
   });
 });
-
-// 3. On the home page, highlight the navbar link of the section being viewed
+// 2. On the home page, highlight the navbar link of the section being viewed
 if (document.body.getAttribute("data-page") === "home") {
   var sections = document.querySelectorAll("section[id]");
   var navLinks = document.querySelectorAll("#nav-links a[data-section]");
@@ -44,14 +33,6 @@ if (document.body.getAttribute("data-page") === "home") {
       }
     });
   }
-
   window.addEventListener("scroll", updateActiveLink);
   updateActiveLink();
-
-  // close the mobile menu after clicking a link
-  navLinks.forEach(function (link) {
-    link.addEventListener("click", function () {
-      if (links) { links.classList.remove("open"); }
-    });
-  });
 }

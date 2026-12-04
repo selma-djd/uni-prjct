@@ -12,13 +12,13 @@
       <label for="name">Name</label>
       <input type="text" id="name" name="name" maxlength="100" required value="{{ form.name }}">
 
-      <label for="description">Short description (shown on the cards, max 300 characters)</label>
+      <label for="description">Short description</label>
       <textarea id="description" name="description" rows="3" maxlength="300" required>{{ form.description }}</textarea>
 
       <label for="head">Head of department</label>
       <input type="text" id="head" name="head" maxlength="100" value="{{ form.head }}">
 
-      <label for="programs">Programmes <span class="hint">(one per line)</span></label>
+      <label for="programs">Programmes</label>
       <textarea id="programs" name="programs" rows="5">{{ form.programs }}</textarea>
 
       <label for="email">Contact email</label>
